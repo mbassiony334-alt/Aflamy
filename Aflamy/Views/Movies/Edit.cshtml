@@ -1,0 +1,41 @@
+﻿@model Aflamy.Models.MoviesModel
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label">Price</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Current Main Image</label><br />
+        <img src="~/Images/Movies/@Model.Main_IMg" width="100" />
+    </div>
+    <div class="mb-3">
+        <label>Change Main Image</label>
+        <input type="file" name="mainImg" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Current Sub Image</label><br />
+        @if (!string.IsNullOrEmpty(Model.Sub_IMg))
+        {
+            <img src="~/Images/Movies/@Model.Sub_IMg" width="100" />
+        }
+    </div>
+    <div class="mb-3">
+        <label>Change Sub Image</label>
+        <input type="file" name="subImg" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

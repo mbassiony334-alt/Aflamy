@@ -1,0 +1,43 @@
+﻿@model IEnumerable<ActorsModel>
+
+@{
+    ViewData["Title"] = "Actors Page";
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th colspan="2">Process</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var act in Model)
+        {
+            <tr>
+                <td>@act.Id</td>
+                <td>@act.Name</td>
+                <td> <button class="btn btn-warning" asp-route-id="@act.Id" asp-action="Details">Details</button> </td>
+                <td><button class="btn btn-danger" onclick="openDeleteModal(@act.Id)">Delete</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<hr />
+<div id="deleteModalContainer"></div>
+
+
+
+
+<script>
+    function openDeleteModal(id) {
+        fetch('/Cinema/Delete/' + id)
+            .then(resp => resp.text())
+            .then(html => {
+                document.getElementById('deleteModalContainer').innerHTML = html;
+            });
+    }
+</script>
+
+

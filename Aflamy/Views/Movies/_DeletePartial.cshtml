@@ -1,0 +1,21 @@
+﻿@model Aflamy.Models.MoviesModel
+
+<div class="modal-header">
+    <h5 class="modal-title">delete movies</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+    <p>are you ok to delet this ?: <strong>@Model.Name</strong>؟</p>
+    <img src="~/Images/Movies/@Model.Main_IMg" width="100" class="me-2" />
+    @if (!string.IsNullOrEmpty(Model.Sub_IMg))
+    {
+        <img src="~/Images/Movies/@Model.Sub_IMg" width="100" />
+    }
+</div>
+<div class="modal-footer">
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">حذف</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+    </form>
+</div>
